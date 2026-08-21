@@ -4,7 +4,7 @@ from pathlib import Path
 from data_preprocessing import load_vendor_invoice_data, prepare_features, split_data
 from model_evaluation import(
     train_linear_regression,
-    train_decission_tree,
+    train_decision_tree,
     train_random_forest,
     evaluate_model
 )
@@ -23,13 +23,13 @@ def main():
     
     # Train the models
     lr_model = train_linear_regression(X_train, y_train)
-    dt_model = train_decission_tree(X_train, y_train)
+    dt_model = train_decision_tree(X_train, y_train)
     rf_model = train_random_forest(X_train, y_train)
     
     # Evaluate the models
     results = []
     results.append(evaluate_model(lr_model, X_test, y_test, "Linear Regression"))
-    results.append(evaluate_model(dt_model, X_test, y_test, "Desision Tree Regression"))
+    results.append(evaluate_model(dt_model, X_test, y_test, "Decision Tree Regression"))
     results.append(evaluate_model(rf_model, X_test, y_test, "Random Forest Regression"))
     
     # Select the best model (lowest MAE)
@@ -38,7 +38,7 @@ def main():
     
     best_model = {
         "Linear Regression" : lr_model,
-        "Desision Tree": dt_model,
+        "Decision Tree": dt_model,
         "Random Forest": rf_model
     }[best_model_name]
     

@@ -9,12 +9,12 @@ def train_linear_regression(X_train, y_train):
     return model_1
 
 
-def train_decission_tree(X_train, y_train, max_depth = 5):
+def train_decision_tree(X_train, y_train, max_depth = 5):
     model_2 = DecisionTreeRegressor(max_depth=max_depth, random_state=42)
     model_2.fit(X_train,y_train)
     return model_2
     
-def random_forest(X_train, y_train, max_depth = 6):
+def train_random_forest(X_train, y_train, max_depth = 6):
     model_3 = RandomForestRegressor(max_depth = max_depth, random_state=42)
     model_3.fit(X_train,y_train)
     return model_3
