@@ -10,7 +10,7 @@ from model_evaluation import(
 )
 
 def main():
-    db_path = ("E:\Shree\360Digitmg\Projects_for_JOB\Databases\2 - Data Science\2 - Regression\1 - Invoice_AI\inventory.db")
+    db_path = (r"E:\Shree\360Digitmg\Projects_for_JOB\Databases\2 - Data Science\2 - Regression\1 - Invoice_AI\inventory.db")
     model_dir = Path("models")
     model_dir.mkdir(exist_ok = True)
     
