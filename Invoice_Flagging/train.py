@@ -5,7 +5,7 @@ from modeling_evaluation import (
 
 from data_preprocessing import (
     load_invoice_data,
-    apply_label,
+    apply_labels,
     split_data,
     scale_features
 )
@@ -30,7 +30,7 @@ def main():
     df = load_invoice_data()
 
     # 2. Create invoice risk labels
-    df = apply_label(df)
+    df = apply_labels(df)
 
     # 3. Split the data
     X_train, X_test, y_train, y_test = split_data(

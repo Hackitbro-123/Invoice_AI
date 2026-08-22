@@ -14,22 +14,23 @@ def load_invoice_data():
     # 2. Combine invoice information with purchase information
     
     query = """
-    WITH purchase_AS (
-        
+    WITH purchase_agg AS (
+
         SELECT
             p.PONumber,
             COUNT(DISTINCT p.Brand) AS total_brands,
             SUM(p.Quantity) AS total_item_quantity,
             SUM(p.Dollars) AS total_item_dollars,
-            
+
             AVG(
-                julianday(p.ReceivingDate) - 
-                julianday(p.PODate)) AS avg_receiving_delay
-        
+                julianday(p.ReceivingDate) -
+                julianday(p.PODate)
+            ) AS avg_receiving_delay
+
         FROM purchases AS p
-        GROUP BY p.PONumber      
+        GROUP BY p.PONumber
     )
-    
+
     SELECT
         vi.PONumber,
         vi.Quantity AS invoice_quantity,
@@ -40,17 +41,18 @@ def load_invoice_data():
             AS days_po_to_invoice,
 
         (julianday(vi.PayDate) - julianday(vi.InvoiceDate))
-            AS days_to_pay
-        
+            AS days_to_pay,
+
         pa.total_brands,
         pa.total_item_quantity,
         pa.total_item_dollars,
         pa.avg_receiving_delay
 
     FROM vendor_invoice AS vi
+
     LEFT JOIN purchase_agg AS pa
         ON vi.PONumber = pa.PONumber
-"""
+    """
 
     df_final = pd.read_sql_query(query, conn)
     conn.close()
@@ -90,5 +92,11 @@ def scale_features(X_train, X_test, scaler_path):
     X_train_scaled = scaler.fit_transform(X_train)
     X_test_scaled = scaler.transform(X_test)
     
-    joblib.dump(scaler, 'models/scaler.pkl')
+    Path(scaler_path).parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    joblib.dump(scaler, scaler_path)
+    
     return X_train_scaled, X_test_scaled
